@@ -14,3 +14,12 @@ export function repoRoot(): string {
 }
 
 export const defaultModelsDir = () => join(repoRoot(), "config", "scoring");
+
+// Loads .env from the repo root if present. Values already in the environment win.
+export function loadDotEnv(): void {
+  const path = join(repoRoot(), ".env");
+  if (!existsSync(path)) return;
+  const before = { ...process.env };
+  process.loadEnvFile(path);
+  for (const [k, v] of Object.entries(before)) process.env[k] = v;
+}

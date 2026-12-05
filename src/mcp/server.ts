@@ -6,6 +6,9 @@ import { adapterStatus, ClayClient, enrichCompanyAnySource, findPeopleAnySource,
 import { lintCopy, formatIssues } from "../core/lint.js";
 import { checkDraft, draftBrief, loadMessaging } from "../core/messaging.js";
 import { runPipeline, runPlan, runScoring, runTeardown, runTriage } from "../workflows.js";
+import { loadDotEnv } from "../paths.js";
+
+loadDotEnv();
 
 const server = new McpServer({ name: "gtm-agents", version: "0.1.0" });
 

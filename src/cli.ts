@@ -3,6 +3,9 @@ import { readFileSync } from "node:fs";
 import { adapterStatus, enrichCompanyAnySource, findPeopleAnySource } from "./adapters/index.js";
 import { autofixDashes, formatIssues, lintCopy } from "./core/lint.js";
 import { runPipeline, runPlan, runScoring, runTeardown, runTriage } from "./workflows.js";
+import { loadDotEnv } from "./paths.js";
+
+loadDotEnv();
 
 const HELP = `gtm: go-to-market workflows from the command line
 
