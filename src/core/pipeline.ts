@@ -37,9 +37,9 @@ export function dealsFromRows(rows: Row[]): Deal[] {
     segment: r.segment ?? r.Segment ?? "unassigned",
     stage: (r.stage ?? r.Stage ?? "").toLowerCase().trim(),
     amount: parseNumber(r.amount ?? r.Amount) ?? 0,
-    created_at: r.created_at,
-    last_activity_at: r.last_activity_at,
-    owner: r.owner,
+    created_at: r.created_at || undefined,
+    last_activity_at: r.last_activity_at || undefined,
+    owner: r.owner || undefined,
   }));
 }
 

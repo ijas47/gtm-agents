@@ -103,7 +103,7 @@ export async function collectSignals(input: TeardownInput, opts: { fetch?: Fetch
       const j: any = await res.json();
       const rows: any[] = jb.ats === "greenhouse" ? j.jobs : jb.ats === "ashby" ? j.jobs : j;
       out.jobs = rows.map((r) => ({
-        title: r.title ?? r.text,
+        title: String(r.title ?? r.text ?? "").trim(),
         team: classifyJob(r.title ?? r.text ?? ""),
         location: r.location?.name ?? r.location ?? r.categories?.location,
         url: r.absolute_url ?? r.jobUrl ?? r.hostedUrl,
@@ -197,7 +197,7 @@ export function buildPlan(s: Signals) {
   const d90 = [
     "Keep the channels that produced pipeline, cut the rest, and write down why",
     "Weekly pipeline report by segment and stage, with stale deals flagged",
-    "Turn the messages and plays that worked into skills the team can run without me",
+    "Turn the messages and plays that worked into skills the team can run on its own",
   ];
   return { d30, d60, d90 };
 }
@@ -206,22 +206,23 @@ export function teardownToMarkdown(s: Signals): string {
   const obs = observe(s);
   const plan = buildPlan(s);
   const L: string[] = [`# Teardown: ${s.input.name}`, `_Public signals collected ${s.collected_at.slice(0, 10)}. Readings are hypotheses to check, not conclusions._`, "## Signals"];
-  L.push("| Source | Metric | Value |", "|---|---|---|");
+  const T: string[] = ["| Source | Metric | Value |", "|---|---|---|"];
   for (const r of s.repos) {
-    L.push(`| [GitHub ${r.repo}](${r.url}) | Stars / forks / open issues | ${fmt(r.stars)} / ${fmt(r.forks)} / ${fmt(r.open_issues)} |`);
-    if (r.pushed_at) L.push(`| [GitHub ${r.repo}](${r.url}) | Last push | ${r.pushed_at.slice(0, 10)} |`);
+    T.push(`| [GitHub ${r.repo}](${r.url}) | Stars / forks / open issues | ${fmt(r.stars)} / ${fmt(r.forks)} / ${fmt(r.open_issues)} |`);
+    if (r.pushed_at) T.push(`| [GitHub ${r.repo}](${r.url}) | Last push | ${r.pushed_at.slice(0, 10)} |`);
   }
-  for (const n of s.npm) L.push(`| [npm ${n.pkg}](${n.url}) | Weekly downloads / last 4 weeks | ${fmt(n.last_week)} / ${fmt(n.last_4w)} |`);
+  for (const n of s.npm) T.push(`| [npm ${n.pkg}](${n.url}) | Weekly downloads / last 4 weeks | ${fmt(n.last_week)} / ${fmt(n.last_4w)} |`);
   if (s.jobs_source) {
     const by = (t: string) => s.jobs.filter((j) => j.team === t).length;
-    L.push(`| ${s.jobs_source} | Open roles: GTM / eng / other | ${by("gtm")} / ${by("engineering")} / ${by("other")} |`);
+    T.push(`| ${s.jobs_source} | Open roles: GTM / eng / other | ${by("gtm")} / ${by("engineering")} / ${by("other")} |`);
   }
-  if (s.pricing) L.push(`| [Pricing](${s.pricing.url}) | Visible price points | ${s.pricing.price_points.join(", ") || "none"} |`);
-  if (L[L.length - 1].startsWith("|---")) L.push("| - | No signals collected | - |");
+  if (s.pricing) T.push(`| [Pricing](${s.pricing.url}) | Visible price points | ${s.pricing.price_points.join(", ") || "none"} |`);
+  if (T.length === 2) T.push("| - | No signals collected | - |");
+  L.push(T.join("\n"));
 
   const gtmRoles = s.jobs.filter((j) => j.team === "gtm");
   if (gtmRoles.length) {
-    L.push("**Open GTM roles**", ...gtmRoles.slice(0, 15).map((j) => `- ${j.url ? `[${j.title}](${j.url})` : j.title}${j.location ? ` (${j.location})` : ""}`));
+    L.push("**Open GTM roles**", gtmRoles.slice(0, 15).map((j) => `- ${j.url ? `[${j.title}](${j.url})` : j.title}${j.location ? ` (${j.location})` : ""}`).join("\n"));
   }
   L.push("## What the signals suggest", obs.length ? obs.map((o) => `- **${o.signal}.** ${o.reading}`).join("\n") : "_Not enough signals for a reading._");
   L.push("## 30 / 60 / 90", "### First 30 days: learn", plan.d30.map((x) => `- [ ] ${x}`).join("\n"), "### Days 31 to 60: test", plan.d60.map((x) => `- [ ] ${x}`).join("\n"), "### Days 61 to 90: keep what works", plan.d90.map((x) => `- [ ] ${x}`).join("\n"));
