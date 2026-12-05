@@ -12,6 +12,7 @@ A CSV with `deal, account, segment, stage, amount, created_at, last_activity_at,
 1. Export from the CRM and rename columns or stages to match if needed.
 2. Run it:
    - MCP: `pipeline_report` with `csv_path` (and `stale_days`, default 14)
+   - eve agent: `pipeline_report` with `csv`, `csv_url` or `use_example`
    - CLI: `npx gtm pipeline deals.csv --stale-days 14`
 3. Lead with what needs action: the "Gone quiet" list and any stage where conversion drops.
 4. Compare segments against the scoring tiers. If A-tier segments are not turning into pipeline, the scoring weights or the messaging need another look.

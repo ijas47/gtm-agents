@@ -1,6 +1,6 @@
 # Instructions for agents working in this repo
 
-This repo is a set of GTM workflows: skills in `skills/`, a CLI (`npx gtm`) and an MCP server (`dist/mcp/server.js`) that share the same code in `src/`.
+This repo is a set of GTM workflows: skills in `skills/`, a CLI (`npx gtm`), an MCP server (`dist/mcp/server.js`) and an eve agent (`agent/`) that share the same code in `src/`.
 
 ## Pick the workflow
 | The user wants | Skill | MCP tool |
@@ -26,4 +26,6 @@ Call `gtm_status` first to see which data sources have keys.
 ## Working on the code
 - `npm test` builds the project and runs the tests, including an MCP smoke test.
 - `npm run scan:secrets` before pushing.
+- The eve agent lives in `agent/`. Its tools wrap `src/` and keep the MCP tool names. After changing `config/scoring/` or `examples/`, run `npm run agent:data`.
+- `npm run agent:typecheck` and `npm run agent:eval` check the agent without a model key. Read `node_modules/eve/docs` before changing agent files; eve changes often.
 - Keep the README and skills in plain language; run `npx gtm lint README.md` after editing it.

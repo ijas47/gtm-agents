@@ -14,6 +14,7 @@ description: Score and tier a list of accounts with segment-specific YAML models
 2. If no model fits the segment, copy the closest one and change `segment`, `match`, `criteria` and `tiers`. Criterion types: `range`, `log_range` (for counts that span orders of magnitude), `match` (value to 0..1 score), `in`, `boolean`.
 3. Run it:
    - MCP: `score_accounts` with `csv_path`
+   - eve agent: `score_accounts` with `csv` (the CSV text), `csv_url` or `use_example`
    - CLI: `npx gtm score path/to/accounts.csv --out scored.csv`
 4. Read the output with the user:
    - top drivers per account show why it ranked where it did
