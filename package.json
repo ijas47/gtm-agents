@@ -1,0 +1,38 @@
+{
+  "name": "gtm-agents",
+  "version": "0.1.0",
+  "description": "Agent skills and a small MCP server for B2B go-to-market work: scoring, list building, messaging, GTM plans, teardowns, replies and pipeline.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "gtm": "dist/cli.js",
+    "gtm-agents-mcp": "dist/mcp/server.js"
+  },
+  "files": [
+    "dist",
+    "config",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "mcp": "node dist/mcp/server.js",
+    "gtm": "node dist/cli.js",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "link-skills": "node scripts/link-skills.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "yaml": "^2.9.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
