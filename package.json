@@ -19,7 +19,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
+    "test": "tsc -p tsconfig.json && vitest run",
     "mcp": "node dist/mcp/server.js",
     "gtm": "node dist/cli.js",
     "scan:secrets": "node scripts/scan-secrets.mjs",
