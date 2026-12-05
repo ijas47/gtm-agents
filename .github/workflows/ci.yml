@@ -10,9 +10,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run agent:typecheck
+      - run: npm run agent:eval
+      - run: npm run build:web
       - run: npm run scan:secrets
       - run: node dist/cli.js lint README.md
