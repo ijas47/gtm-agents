@@ -1,0 +1,46 @@
+# Example model. Segment: ad networks and resellers that could white-label a
+# platform instead of building one.
+segment: ad-networks
+description: Networks and resellers that sell other people's inventory
+match:
+  field: category
+  in: [ad-network, reseller, agency-trading-desk]
+columns:
+  name: Company
+  domain: Domain
+  category: Category
+  reseller_entries: Reseller Entries
+  publisher_count: Publishers Represented
+  hq_country: HQ Country
+  employees: Employees
+  builds_own_tech: Proprietary Stack
+tiers: { A: 70, B: 50, C: 30 }
+criteria:
+  - id: footprint
+    type: log_range
+    field: reseller_entries
+    min: 50
+    max: 20000
+    weight: 35
+  - id: publisher_breadth
+    type: log_range
+    field: publisher_count
+    min: 10
+    max: 5000
+    weight: 25
+  # Teams already building their own stack are a harder sell for white-label.
+  - id: no_inhouse_stack
+    type: boolean
+    field: builds_own_tech
+    invert: true
+    weight: 25
+  - id: team_size
+    type: range
+    field: employees
+    min: 15
+    max: 300
+    weight: 15
+disqualify:
+  - field: employees
+    lt: 5
+    reason: too small to resell at volume

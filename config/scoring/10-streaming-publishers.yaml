@@ -1,0 +1,54 @@
+# Example model. Weights are a starting point to argue about, not a benchmark.
+# Segment: publishers with video or streaming inventory who might license an
+# ad stack under their own brand.
+segment: streaming-publishers
+description: Publishers and broadcasters with their own video supply
+match:
+  field: category
+  in: [streaming, ctv, broadcaster, video-publisher]
+# Map our field names to the column names in your market-data export.
+columns:
+  name: Company
+  domain: Domain
+  category: Category
+  monthly_impressions: Est Monthly Video Impressions
+  direct_sellers: Direct Seller Entries
+  reseller_ratio: Reseller Share
+  hq_country: HQ Country
+  employees: Employees
+  ad_server: Ad Server
+  has_inhouse_sales: In-house Sales Team
+tiers: { A: 70, B: 50, C: 30 }
+criteria:
+  - id: video_scale
+    type: log_range
+    field: monthly_impressions
+    min: 5000000
+    max: 2000000000
+    weight: 35
+  - id: owns_supply
+    type: range
+    field: direct_sellers
+    min: 1
+    max: 40
+    weight: 20
+  # Lots of resellers usually means they would rather own the relationship.
+  - id: reseller_dependence
+    type: range
+    field: reseller_ratio
+    min: 10
+    max: 80
+    weight: 15
+  - id: sales_team
+    type: boolean
+    field: has_inhouse_sales
+    weight: 15
+  - id: core_market
+    type: in
+    field: hq_country
+    values: [US, GB, DE, FR, IN, AE, SG, AU]
+    weight: 15
+disqualify:
+  - field: employees
+    lt: 20
+    reason: too small to run a sales desk
