@@ -21,10 +21,14 @@ export const SegmentMessaging = z.object({
 });
 export type SegmentMessaging = z.infer<typeof SegmentMessaging>;
 
-export function loadMessaging(path: string): SegmentMessaging[] {
-  const raw = parseYaml(readFileSync(path, "utf8"));
-  const list = Array.isArray(raw) ? raw : raw.segments;
+export function parseMessaging(yamlText: string): SegmentMessaging[] {
+  const raw = parseYaml(yamlText);
+  const list = Array.isArray(raw) ? raw : raw?.segments;
   return z.array(SegmentMessaging).parse(list);
+}
+
+export function loadMessaging(path: string): SegmentMessaging[] {
+  return parseMessaging(readFileSync(path, "utf8"));
 }
 
 // Checks a draft against the lint plus the segment's own "avoid" list.

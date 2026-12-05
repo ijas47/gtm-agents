@@ -6,3 +6,10 @@ dist/
 out/
 *.log
 .DS_Store
+
+# eve build and dev output
+.eve/
+.output/
+.vercel/
+.nitro/
+.next/
