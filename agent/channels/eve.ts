@@ -1,15 +1,20 @@
 import { eveChannel } from "eve/channels/eve";
-import { localDev, placeholderAuth, vercelOidc } from "eve/channels/auth";
+import { httpBasic, localDev, placeholderAuth, vercelOidc, type AuthFn } from "eve/channels/auth";
+
+// Optional shared login for scripts and curl: set GTM_AGENT_USER and GTM_AGENT_PASSWORD.
+const user = process.env.GTM_AGENT_USER;
+const password = process.env.GTM_AGENT_PASSWORD;
+const operator: AuthFn<Request>[] = user && password ? [httpBasic({ username: user, password }, { realm: "gtm-agents" })] : [];
 
 export default eveChannel({
   auth: [
-    // Lets the eve TUI and your Vercel deployments reach the deployed agent.
+    // Lets the eve TUI and your other Vercel deployments reach the deployed agent.
     vercelOidc(),
-    // Open on localhost for `eve dev` and the REPL; ignored in production.
+    // Open on localhost for `eve dev`; ignored in production.
     localDev(),
-    // This placeholder will not allow browser requests in production.
-    // Replace it with your app's auth provider, like Auth.js or Clerk,
-    // or use none() for a public demo.
+    ...operator,
+    // Rejects every other production request. Before people use the web chat in production,
+    // replace this with your app's sign-in (see the README).
     placeholderAuth(),
   ],
 });
