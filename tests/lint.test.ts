@@ -54,6 +54,12 @@ describe("lintCopy warnings and limits", () => {
     expect(r.issues).toEqual([]);
   });
 
+  it("skips Markdown code but still checks prose around it", () => {
+    expect(lintCopy("Run `npm run x -- --target dir` first.").ok).toBe(true);
+    expect(lintCopy("```\nnpm run x -- --y\n```\nThen delve in.").issues.map((i) => i.rule)).toEqual(["delve"]);
+    expect(lintCopy("Run `a -- b` now.", { includeCode: true }).ok).toBe(false);
+  });
+
   it("can disable a rule", () => {
     expect(lintCopy("We leverage it.", { disable: ["leverage-verb"] }).issues).toEqual([]);
   });

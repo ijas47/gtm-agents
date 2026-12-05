@@ -15,12 +15,20 @@ export interface LintOptions {
   maxExclamations?: number;
   extraRules?: LintRule[];
   disable?: string[];
+  includeCode?: boolean; // by default Markdown code spans and fenced blocks are skipped
 }
 
 export interface LintResult {
   ok: boolean; // false when any blocking issue is present
   issues: LintIssue[];
   words: number;
+}
+
+// Blank out code so command lines like `npm run x -- --flag` are not flagged.
+// Same length replacement keeps line and column numbers right.
+export function maskCode(text: string): string {
+  const blank = (m: string) => m.replace(/[^\n]/g, " ");
+  return text.replace(/```[\s\S]*?```/g, blank).replace(/`[^`\n]+`/g, blank);
 }
 
 function position(text: string, index: number) {
@@ -30,7 +38,8 @@ function position(text: string, index: number) {
   return { line, column };
 }
 
-export function lintCopy(text: string, opts: LintOptions = {}): LintResult {
+export function lintCopy(input: string, opts: LintOptions = {}): LintResult {
+  const text = opts.includeCode ? input : maskCode(input);
   const rules = [...RULES, ...(opts.extraRules ?? [])].filter((r) => !opts.disable?.includes(r.id));
   const issues: LintIssue[] = [];
 
