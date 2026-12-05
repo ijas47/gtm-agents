@@ -1,0 +1,9 @@
+deal,account,segment,stage,amount,created_at,last_activity_at,owner
+Brightwater pilot (example),Brightwater TV (example),streaming-publishers,proposal,36000,2026-09-02,2026-11-27,you
+Kestrel annual (example),Kestrel Sports Network (example),streaming-publishers,meeting,60000,2026-10-14,2026-11-29,you
+Lumen kids (example),Lumen Kids Streaming (example),streaming-publishers,replied,18000,2026-11-01,2026-11-05,you
+Harbor platform (example),Harbor Ad Network (example),ad-networks,meeting,42000,2026-10-20,2026-11-10,you
+Saffron trial (example),Saffron Digital (example),ad-networks,contacted,9000,2026-11-18,2026-11-25,you
+Patchwork teardown (example),Patchwork Labs (example),devtools,won,12000,2026-08-11,2026-10-30,you
+Orbit expansion (example),Orbit CLI (example),devtools,lost,30000,2026-07-01,2026-09-15,you
+Northpine (example),Northpine Recipes (example),streaming-publishers,lead,6000,2026-11-28,,you

@@ -1,0 +1,9 @@
+# Example teardown input. The name is fictional and the fields below are
+# placeholders: replace them with the company you are studying, then run
+#   npx gtm teardown examples/teardown.yaml
+name: Example Devtool (fictional)
+domain: example-devtool.example
+# github: [owner/repo]
+# npm: [package-name]
+# jobs: { ats: greenhouse, board: board-name }   # or ashby / lever
+# pricing_url: https://example-devtool.example/pricing

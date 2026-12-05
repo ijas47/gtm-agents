@@ -1,0 +1,37 @@
+# Example messaging for three fictional segments. "proof" must be something a
+# buyer can open and check. Leave it empty rather than inventing one.
+segments:
+  - segment: streaming-publishers
+    persona: Head of Ad Revenue at a publisher with its own video inventory
+    pain:
+      - most of their video demand comes through resellers they do not control
+      - a sales team that sells around the stack instead of with it
+    proof:
+      - a public teardown of how a publisher's ads.txt and sellers.json files map to who actually sells their inventory
+    offer: a free review of their ads.txt and sellers.json with the reseller paths marked
+    cta: Want me to send the marked-up file?
+    avoid: [AI-powered, end-to-end, best-in-class]
+    limits: { maxWords: 100, maxSubjectChars: 45 }
+
+  - segment: ad-networks
+    persona: Founder or COO of an ad network
+    pain:
+      - paying for someone else's platform and passing the margin on
+      - building their own stack would take a year and a team they do not have
+    proof: []
+    offer: a 20 minute walkthrough of running a platform under their own brand
+    cta: Worth 20 minutes next week?
+    avoid: [white-glove, turnkey]
+    limits: { maxWords: 90, maxSubjectChars: 45 }
+
+  - segment: devtools
+    persona: Founder or first growth hire at an open-source developer tool
+    pain:
+      - lots of stars and installs, no idea which companies are behind them
+      - nobody owns turning usage into pipeline
+    proof:
+      - the public teardown template in this repo
+    offer: a teardown of their public signals with a 30/60/90 plan
+    cta: Should I send it over?
+    avoid: [10x, growth hacking]
+    limits: { maxWords: 110, maxSubjectChars: 50 }

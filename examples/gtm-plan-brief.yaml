@@ -1,0 +1,91 @@
+# Example brief for a fictional product. Every field is optional; missing ones
+# show up as TODO in the page so gaps are obvious.
+product:
+  name: Relaywise (fictional example)
+  one_liner: Reconciles ad delivery reports across demand partners so ad ops stops doing it in spreadsheets.
+  category: an ad operations tool
+value_prop: >
+  Ad ops teams get one view of what each demand partner delivered and paid,
+  checked line by line against their own ad server, without exporting files every week.
+icp:
+  summary: Mid-size publishers and networks with more than five demand partners and a small ad ops team.
+  firmographics:
+    - 50 to 1,000 employees
+    - 5 or more programmatic demand partners
+    - at least one person whose job includes monthly revenue reconciliation
+  segments:
+    - name: Streaming publishers
+      description: Own video or CTV inventory, sell through many partners
+      triggers: [new demand partner added, finance asks why numbers do not match, ad ops hire posted]
+    - name: Ad networks
+      description: Resell inventory from many publishers
+      triggers: [publisher payout disputes, moving to a new ad server]
+  not_a_fit:
+    - publishers with one or two partners
+    - companies whose finance team already runs a data warehouse for this
+current_solutions:
+  - exporting CSVs from each partner and matching them in spreadsheets
+  - asking a data engineer for a one-off script that breaks when a report format changes
+  - not reconciling at all and accepting the partner's number
+what_sucks:
+  - two to four days a month of manual matching
+  - discrepancies are found weeks after the money moved
+  - scripts depend on one person
+how_we_do_better:
+  - connectors for partner reports, so nothing is exported by hand
+  - line-level matching against the ad server with the gap explained
+  - alerts while the month is still open
+positioning:
+  for_who: ad ops leads at publishers and networks
+  who_need: to know they were paid for what they delivered
+  category: an ad operations tool
+  that: reconciles partner reports against the ad server automatically
+  unlike: spreadsheets and one-off scripts
+  we: keep working when a partner changes its report format
+messaging:
+  - pillar: Time back
+    message: Month-end reconciliation goes from days to an hour of review.
+    proof: none yet, collect from the first three pilots
+  - pillar: Money found
+    message: Gaps show up while you can still raise them with the partner.
+  - pillar: No single point of failure
+    message: The process does not live in one person's script.
+channels:
+  - channel: Founder-led outbound
+    why: small, well-defined market where names are findable
+    first_test: 100 scored accounts per segment, one message each
+    metric: positive reply rate and meetings held
+  - channel: Ad ops communities and newsletters
+    why: buyers trade tool advice there
+    first_test: one useful post per week for six weeks
+    metric: inbound conversations that mention the post
+personas:
+  - title: Head of Ad Ops
+    role_in_deal: champion and day-to-day user
+    goals: [close the month on time, stop chasing partners]
+    worries: [another tool to maintain, data access approvals]
+    where_they_are: [ad ops Slack groups, industry newsletters]
+  - title: VP Finance
+    role_in_deal: economic buyer
+    goals: [revenue numbers they can sign off]
+    worries: [cost, security review]
+    where_they_are: [finance peer groups]
+journey:
+  - stage: Notice
+    customer_goal: figure out why numbers do not match
+    touchpoints: [outbound email, community post]
+    our_job: name the problem in their words
+    exit_signal: replies or books a call
+  - stage: Evaluate
+    customer_goal: check it works on their partners
+    touchpoints: [demo on their own reports]
+    our_job: show a real gap in their data
+    exit_signal: agrees to a pilot
+  - stage: Pilot
+    customer_goal: close one month with it
+    touchpoints: [onboarding call, weekly check-in]
+    our_job: get the first month reconciled
+    exit_signal: signs
+open_questions:
+  - Which partners' report formats change most often?
+  - Does finance or ad ops own the budget in networks?

@@ -1,0 +1,10 @@
+[
+  { "id": "r1", "from": "maya@brightwater-tv.example", "body": "Sounds interesting, tell me more. Do you have anything written up?" },
+  { "id": "r2", "from": "dev@kestrel-sports.example", "body": "Sure, send me some times for next week." },
+  { "id": "r3", "from": "ops@harbor-ads.example", "body": "I'm out of the office until March 3rd with limited access to email." },
+  { "id": "r4", "from": "lee@quill-mx.example", "body": "Not right now, we are locked in until next quarter. Try me in April." },
+  { "id": "r5", "from": "sam@saffron-digital.example", "body": "You should talk to priya@saffron-digital.example, she handles partnerships." },
+  { "id": "r6", "from": "jo@patchwork-labs.example", "body": "How much does this cost for a team of five?" },
+  { "id": "r7", "from": "info@tinyreel.example", "body": "Please remove me from your list." },
+  { "id": "r8", "from": "mailer-daemon@ferrousdb.example", "subject": "Undeliverable: quick note", "body": "Your message wasn't delivered because the address couldn't be found." }
+]
